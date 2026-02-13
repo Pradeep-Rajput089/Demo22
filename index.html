@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anamika 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heart-bg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh) rotate(0deg); opacity:1;}
+  100%{transform:translateY(-10vh) rotate(360deg); opacity:0;}
+}
+
+body{
+  height:100vh;
+  width:100vw;
+  background: linear-gradient(135deg,#f83e7c,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:black;
+  font-family:'Montserrat',sans-serif;
+  position:relative;
+}
+
+.card{
+  background:rgba(255, 255, 255, 0.18);
+  backdrop-filter:blur(20px);
+  padding:40px 30px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,0.15);
+  width:90%;
+  max-width:400px;
+  z-index:2;
+  position:relative;
+  border:1px solid rgba(255,255,255,0.4);
+  color:black;
+}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:3rem;
+  color:#111;
+}
+
+h2{
+  margin-top:10px;
+  margin-bottom:30px;
+  font-weight:500;
+  color:#222;
+}
+
+#yesBtn{
+  padding:14px 35px;
+  font-size:1rem;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:800;
+  background:linear-gradient(45deg,#ff2d55,#ff6a88);
+  color:white;
+  box-shadow:0 8px 20px rgba(255,45,85,0.4);
+  transition:all 0.3s ease;
+}
+
+#yesBtn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 25px rgba(255,45,85,0.6);
+}
+
+#noBtn{
+  padding:12px 30px;
+  font-size:1rem;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:800;
+  background:white;
+  color:#ff2d55;
+  position:absolute;
+  z-index:3;
+  margin-top:45px;
+}
+
+#noMsg{
+  position:absolute;
+  top:-65px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  color:#ff2d55;
+  padding:8px 14px;
+  border-radius:30px;
+  font-size:0.8rem;
+  font-weight:600;
+  display:none;
+  box-shadow:0 8px 15px rgba(14, 13, 13, 0.15);
+  animation:fadePop 0.3s ease;
+}
+
+@keyframes fadePop{
+  0%{opacity:0; transform:translateX(-50%) scale(0.8);}
+  100%{opacity:1; transform:translateX(-50%) scale(1);}
+}
+
+.celebrate{
+  display:none;
+  flex-direction:column;
+}
+
+@keyframes pop{
+  0%{transform:scale(0);}
+  80%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+.love-img{
+  width:300px;
+  margin-top:20px;
+  margin-left:22px;
+  animation:pop 0.6s ease;
+  border:6px solid white;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-bg" id="heartBg"></div>
+
+<div class="card" id="mainCard">
+  <h1>Anamika 💖</h1>
+  <h2>Will you be my Valentine? 💘</h2>
+  <button id="yesBtn">YES 😍</button>
+</div>
+
+<button id="noBtn">
+  <span id="noMsg">Think again cutie 😘</span>
+  NO 🙈
+</button>
+
+<div class="card celebrate" id="celebrate">
+  <h1>YAYYYY! 🥳</h1>
+  <img src="C:\Users\Lenovo\Pictures\virat-kohli-anushka-sharma-1-1638104800.jpg" class="love-img">
+  <p style="margin-top:40px; font-size:1.1rem; color:#111;">
+    Anamika ❤️<br>
+    I knew you'd say yes!<br>
+    I promise to love you always 😘<br><br>
+    <b style="font-size:1.3rem;">Happy Valentine’s Day! 💘</b>
+  </p>
+</div>
+
+<script>
+const heartBg=document.getElementById("heartBg");
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*15+15)+"px";
+  heart.style.animationDuration=(Math.random()*2+4)+"s";
+  heartBg.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},500);
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const noMsg=document.getElementById("noMsg");
+const card=document.getElementById("mainCard");
+
+const messages=[
+  "Are you sure? 🥺",
+  "Ek chance aur de do ❤️",
+  "Dil toot jayega 💔",
+  "Itna attitude? 🙈",
+  "Wrong answer cutie 😂"
+];
+
+let count=0;
+
+function moveNo(){
+  const margin=20;
+  const randomX=Math.random()*(window.innerWidth-noBtn.offsetWidth-margin);
+  const randomY=Math.random()*(window.innerHeight-noBtn.offsetHeight-margin);
+  noBtn.style.left=randomX+"px";
+  noBtn.style.top=randomY+"px";
+  noMsg.style.display="block";
+  noMsg.textContent=messages[count%messages.length];
+  count++;
+}
+
+noBtn.addEventListener("mouseenter",moveNo);
+noBtn.addEventListener("touchstart",(e)=>{
+  e.preventDefault();
+  moveNo();
+});
+
+yesBtn.addEventListener("click",()=>{
+  document.getElementById("mainCard").style.display="none";
+  noBtn.style.display="none";
+  document.getElementById("celebrate").style.display="flex";
+  const end=Date.now()+4000;
+  (function frame(){
+    confetti({particleCount:8,angle:60,spread:55,origin:{x:0},colors:['#ff2d55','#ffffff']});
+    confetti({particleCount:8,angle:120,spread:55,origin:{x:1},colors:['#ff2d55','#ffffff']});
+    if(Date.now()<end) requestAnimationFrame(frame);
+  }());
+});
+</script>
+
+</body>
+</html>
